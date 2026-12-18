@@ -1,0 +1,21 @@
+# balenaHub block: the yngest-edge image, published for discovery on balenaHub.
+# Push it with balena push from this folder (see README.md); published to github.com/yngest-hq/yngest-edge with scripts/publish-sdk.sh edge-block.
+name: yngest-edge
+type: sw.block
+version: 0.1.0
+description: >-
+  Gives a balena device its own certificate that renews itself, keeps data in a local buffer
+  through outages and sends it to yngest over mTLS, so apps on the box never hold database
+  credentials. Run it with network_mode host and set YNGEST_PROJECT and YNGEST_CLAIM_CODE;
+  apps on the box post readings to http://127.0.0.1:8787/v1/up.
+assets:
+  repository:
+    type: blob.asset
+    data:
+      url: 'https://github.com/yngest-hq/yngest-edge'
+data:
+  defaultDeviceType: raspberrypi5
+  supportedDeviceTypes:
+    - raspberrypi4-64
+    - raspberrypi5
+    - generic-aarch64
